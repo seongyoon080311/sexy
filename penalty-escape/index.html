@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>벌점 피하기</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="root">
+    <header class="hud">
+      <div class="bar">
+        <span>스트레스</span>
+        <div class="bar-track"><div id="stressBar" class="bar-fill"></div></div>
+        <span id="stressVal">50</span>
+      </div>
+      <div class="bar">
+        <span>벌점</span>
+        <div class="bar-track"><div id="demeritBar" class="bar-fill danger"></div></div>
+        <span id="demeritVal">20</span>
+      </div>
+      <div class="time">
+        <span>경과 시간</span>
+        <strong id="timeText">00:00.000</strong>
+      </div>
+    </header>
+
+    <canvas id="game" width="1280" height="736" aria-label="벌점 피하기 게임 캔버스"></canvas>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="overlay" class="overlay hidden" aria-hidden="true">
+      <div class="panel">
+        <h2 id="overlayTitle">게임 오버</h2>
+        <p id="overlayDesc"></p>
+        <div id="recordBlock" class="records hidden">
+          <div>이번 기록: <strong id="currentRecord">—</strong></div>
+          <div>최고 기록: <strong id="bestRecord">—</strong></div>
+        </div>
+        <button id="retryBtn" class="btn">다시하기</button>
+      </div>
+    </div>
+
+    <div class="help">
+      <details>
+        <summary>조작법</summary>
+        <ul>
+          <li>이동: WASD / 방향키</li>
+          <li>행동: E키(구역 안에서 유지)</li>
+          <li>일시정지/재개: P키</li>
+        </ul>
+        <p>탈출 조건: <strong>스트레스 ≤ 20</strong> 상태로 탈출구에 도달해야 한다.</p>
+      </details>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/actions.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
